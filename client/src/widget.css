@@ -1,0 +1,199 @@
+:root {
+  --vw-bg: #0c0d11;
+  --vw-surface: #1c1f27;
+  --vw-surface-2: #242833;
+  --vw-text: #eef0f3;
+  --vw-text-dim: #8b90a0;
+  --vw-accent: #3ddc84;
+  --vw-accent-dim: rgba(61, 220, 132, 0.18);
+  --vw-danger: #ff5c5c;
+  --vw-radius: 18px;
+  --vw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --vw-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--vw-font);
+  background: var(--vw-bg);
+  color: var(--vw-text);
+  min-height: 100vh;
+}
+
+.demo-page {
+  max-width: 640px;
+  margin: 80px auto;
+  padding: 0 24px;
+  color: var(--vw-text-dim);
+}
+.demo-page h1 { color: var(--vw-text); }
+
+/* --- Widget --- */
+
+.vw {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.vw-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--vw-surface);
+  color: var(--vw-text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vw-toggle:hover {
+  transform: translateY(-1px);
+  background: var(--vw-surface-2);
+}
+
+.vw-toggle:focus-visible {
+  outline: 2px solid var(--vw-accent);
+  outline-offset: 2px;
+}
+
+.vw-toggle-icon { font-size: 16px; }
+
+.vw-panel {
+  width: 320px;
+  max-width: calc(100vw - 48px);
+  background: var(--vw-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--vw-radius);
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.vw-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.vw-avatar {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.vw-avatar-core {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--vw-accent);
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.vw-avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--vw-accent-dim);
+  opacity: 0;
+}
+
+.vw-avatar.is-live .vw-avatar-core { opacity: 1; }
+.vw-avatar.is-live .vw-avatar-ring {
+  opacity: 1;
+  animation: vw-pulse 1.8s ease-out infinite;
+}
+.vw-avatar.is-live .vw-avatar-ring-2 { animation-delay: 0.6s; }
+
+@keyframes vw-pulse {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-avatar.is-live .vw-avatar-ring { animation: none; opacity: 0.4; }
+}
+
+.vw-status-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vw-status-timer {
+  font-family: var(--vw-font-mono);
+  font-size: 12px;
+  color: var(--vw-text-dim);
+  margin-top: 2px;
+}
+
+.vw-transcript {
+  height: 180px;
+  overflow-y: auto;
+  background: #101218;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vw-transcript:empty::before {
+  content: "La transcription apparaîtra ici pendant l'appel.";
+  color: var(--vw-text-dim);
+}
+
+.vw-line { max-width: 90%; }
+.vw-line-user { align-self: flex-end; color: var(--vw-text); }
+.vw-line-agent { align-self: flex-start; color: var(--vw-accent); }
+
+.vw-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.vw-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.vw-btn:focus-visible {
+  outline: 2px solid var(--vw-accent);
+  outline-offset: 2px;
+}
+
+.vw-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.vw-btn-secondary {
+  background: var(--vw-surface-2);
+  color: var(--vw-text);
+}
+
+.vw-btn-danger {
+  background: var(--vw-danger);
+  color: #1a0000;
+}

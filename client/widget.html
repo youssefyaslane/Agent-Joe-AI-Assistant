@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Widget — Agent vocal</title>
+<link rel="stylesheet" href="/src/widget.css" />
+<script type="importmap">
+{
+  "imports": {
+    "@pipecat-ai/client-js": "https://esm.sh/@pipecat-ai/client-js@1.13.0",
+    "@pipecat-ai/small-webrtc-transport": "https://esm.sh/@pipecat-ai/small-webrtc-transport@1.10.6?deps=@pipecat-ai/client-js@1.13.0"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- Contenu d'exemple : remplace par ton vrai site. Le widget en bas à
+     droite fonctionne indépendamment du reste de la page. -->
+<main class="demo-page">
+  <h1>Youssef Yaslane</h1>
+  <p>Data Analyst | Data Scientist | Data Engineer. Le bouton d'appel en bas
+     à droite est le widget vocal temps réel — Deepgram (STT) → agent
+     LangGraph (LLM) → Piper (TTS).</p>
+</main>
+
+<div id="voice-widget" class="vw">
+  <button id="vw-toggle" class="vw-toggle" aria-label="Démarrer l'appel">
+    <span class="vw-toggle-icon">📞</span>
+    <span class="vw-toggle-label">Discuter avec moi</span>
+  </button>
+
+  <div id="vw-panel" class="vw-panel" hidden>
+    <div class="vw-panel-header">
+      <div class="vw-avatar" id="vw-avatar">
+        <span class="vw-avatar-ring"></span>
+        <span class="vw-avatar-ring vw-avatar-ring-2"></span>
+        <span class="vw-avatar-core"></span>
+      </div>
+      <div class="vw-status">
+        <div class="vw-status-label" id="vw-status-label">Prêt à appeler</div>
+        <div class="vw-status-timer" id="vw-status-timer">00:00</div>
+      </div>
+    </div>
+
+    <div class="vw-transcript" id="vw-transcript"></div>
+
+    <div class="vw-controls">
+      <button id="vw-mute" class="vw-btn vw-btn-secondary" disabled>Couper le micro</button>
+      <button id="vw-hangup" class="vw-btn vw-btn-danger" disabled>Raccrocher</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/widget.js"></script>
+</body>
+</html>
